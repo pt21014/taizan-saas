@@ -28,10 +28,10 @@ import { takeOnce, type AuthRedis } from '../redis'
 /**
  * 字符表。
  *
- * 刻意剔除了 `0 O o 1 l I i 2 Z z 5 S s`——这些字符在任何字体下都有人认错，
+ * 刻意剔除了 `0 O o 1 L l I i 2 Z z 5 S s`——这些字符在任何字体下都有人认错，
  * 而认错的用户会重试，重试就等于验证码没起到筛选作用只起到了骚扰作用。
  */
-const ALPHABET = 'ABCDEFGHJKLMNPQRTUVWXY3467689abcdefghjkmnpqrtuvwxy'
+const ALPHABET = 'ABCDEFGHJKMNPQRTUVWXY346789abcdefghjkmnpqrtuvwxy'
 
 /** 验证码在 Redis 里的 key。 */
 export function captchaKey(id: string): string {

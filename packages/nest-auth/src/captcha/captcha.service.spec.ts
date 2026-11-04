@@ -30,11 +30,13 @@ describe('出图', () => {
   })
 
   it('默认 4 个字符，且都在剔除易混字符后的表里', async () => {
-    const { id } = await captcha.issue()
-    const answer = (await answerOf(id)) as string
-    expect(answer).toHaveLength(4)
-    // 剔除的是 0 o 1 l i 2 z 5 s（大小写），它们一个都不该出现。
-    expect(/[0o1li2z5s]/.test(answer)).toBe(false)
+    for (let i = 0; i < 50; i += 1) {
+      const { id } = await captcha.issue()
+      const answer = (await answerOf(id)) as string
+      expect(answer).toHaveLength(4)
+      // 剔除的是 0 o 1 l i 2 z 5 s（大小写），它们一个都不该出现。
+      expect(/[0o1li2z5s]/.test(answer)).toBe(false)
+    }
   })
 
   it('两次出图的 id 不同、答案独立', async () => {
